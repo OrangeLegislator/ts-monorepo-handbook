@@ -16,10 +16,10 @@ Production tRPC v11 API engineering with end-to-end TypeScript inference, strict
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-trpc.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/trpc/scripts/check-trpc.mjs --json || node "$HOME/.agents/skills/trpc/scripts/check-trpc.mjs" --json || node "%USERPROFILE%/.agents/skills/trpc/scripts/check-trpc.mjs" --json || node .claude/skills/trpc/scripts/check-trpc.mjs --json || node .cursor/skills/trpc/scripts/check-trpc.mjs --json
+node .agents/skills/trpc/scripts/check-trpc.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/trpc/scripts/check-trpc.mjs`, `.claude/skills/trpc/scripts/check-trpc.mjs`, `.cursor/skills/trpc/scripts/check-trpc.mjs` and global `-g` installs at `~/.agents/skills/trpc/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/trpc/scripts/check-trpc.mjs --json` or `node .cursor/skills/trpc/scripts/check-trpc.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-trpc.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
