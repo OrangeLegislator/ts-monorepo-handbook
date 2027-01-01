@@ -11,6 +11,16 @@ metadata:
 
 Production tRPC v11 API engineering with end-to-end TypeScript inference, strict Zod input/output schemas, reusable authentication middleware, `superjson` serialization, and typed server-side caller testing.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-trpc.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/trpc/scripts/check-trpc.mjs --json || node "$HOME/.agents/skills/trpc/scripts/check-trpc.mjs" --json || node "%USERPROFILE%/.agents/skills/trpc/scripts/check-trpc.mjs" --json || node .claude/skills/trpc/scripts/check-trpc.mjs --json || node .cursor/skills/trpc/scripts/check-trpc.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/trpc/scripts/check-trpc.mjs`, `.claude/skills/trpc/scripts/check-trpc.mjs`, `.cursor/skills/trpc/scripts/check-trpc.mjs` and global `-g` installs at `~/.agents/skills/trpc/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Enforcing tenant authorization and session narrowing via composable middleware throwing typed `TRPCError` codes
 - Implementing cursor-paginated queries and validated mutations with explicit `.input()` and `.output()` schemas
 - Writing fast in-process integration tests using `createCallerFactory` without HTTP server startup overhead
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-trpc.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/trpc/scripts/check-trpc.mjs --json || node .claude/skills/trpc/scripts/check-trpc.mjs --json || node .cursor/skills/trpc/scripts/check-trpc.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/trpc/scripts/check-trpc.mjs`, `.claude/skills/trpc/scripts/check-trpc.mjs`, or `.cursor/skills/trpc/scripts/check-trpc.mjs`.)*
 
 ## Architecture & Implementation Rules
 
