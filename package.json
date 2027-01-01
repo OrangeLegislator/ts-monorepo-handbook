@@ -1,0 +1,13 @@
+{
+  "name": "@orangelegislator/ts-monorepo-handbook",
+  "version": "2.4.0",
+  "private": true,
+  "type": "module",
+  "description": "Production AI coding agent skills and workspace verification rules (typescript, biome, webpack, nodejs, bun).",
+  "scripts": {
+    "postinstall": "node skills/typescript/scripts/check-typescript.mjs --json",
+    "prepare": "node skills/typescript/scripts/check-typescript.mjs --json",
+    "check": "node skills/typescript/scripts/check-typescript.mjs --json",
+    "test": "node skills/typescript/scripts/check-typescript.mjs --json"
+  }
+}
