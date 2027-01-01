@@ -4,6 +4,7 @@
 // Repository Baseline Suite: OrangeLegislator/ts-monorepo-handbook (edition 1ca9315e5497)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "biome";
 const SKILL_TITLE = "Biome";

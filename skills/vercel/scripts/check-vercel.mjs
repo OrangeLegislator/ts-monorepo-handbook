@@ -4,6 +4,7 @@
 // Repository Baseline Suite: OrangeLegislator/ts-monorepo-handbook (edition e570e630335b)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "vercel";
 const SKILL_TITLE = "Vercel";

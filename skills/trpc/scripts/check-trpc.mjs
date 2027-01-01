@@ -4,6 +4,7 @@
 // Repository Baseline Suite: OrangeLegislator/ts-monorepo-handbook (edition 638616c7b3e0)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "trpc";
 const SKILL_TITLE = "tRPC";

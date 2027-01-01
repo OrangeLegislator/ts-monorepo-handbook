@@ -4,6 +4,7 @@
 // Repository Baseline Suite: OrangeLegislator/ts-monorepo-handbook (edition 56858afa8ecb)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "webpack";
 const SKILL_TITLE = "Webpack";

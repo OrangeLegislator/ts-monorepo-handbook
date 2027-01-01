@@ -4,6 +4,7 @@
 // Repository Baseline Suite: OrangeLegislator/ts-monorepo-handbook (edition 23fdb92f9650)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "typescript";
 const SKILL_TITLE = "TypeScript";
