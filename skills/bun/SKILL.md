@@ -4,7 +4,7 @@ description: "Production Bun server runtime patterns covering native `Bun.serve`
 license: MIT
 metadata:
   category: "JS TS Server Runtimes"
-  version: "1.4.2"
+  version: "2.4.0"
 ---
 
 # Bun
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Using native `bun:sqlite` with WAL mode, prepared statements, and strict transaction isolation
 - Configuring `bunfig.toml`, frozen `bun.lock` installs (`bun install --frozen-lockfile`), and `bun test` suites
 - Hardening Bun servers with `maxRequestBodySize`, `idleTimeout`, and deterministic `SIGTERM` drain handling
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-bun.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/bun/scripts/check-bun.mjs --json || node .claude/skills/bun/scripts/check-bun.mjs --json || node .cursor/skills/bun/scripts/check-bun.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/bun/scripts/check-bun.mjs`, `.claude/skills/bun/scripts/check-bun.mjs`, or `.cursor/skills/bun/scripts/check-bun.mjs`.)*
 
 ## Architecture & Implementation Rules
 

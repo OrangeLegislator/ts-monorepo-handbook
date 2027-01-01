@@ -4,7 +4,7 @@ description: "Production tRPC v11 API engineering with end-to-end TypeScript inf
 license: MIT
 metadata:
   category: "Full-Stack TypeScript Web"
-  version: "1.4.2"
+  version: "2.4.0"
 ---
 
 # tRPC
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Enforcing tenant authorization and session narrowing via composable middleware throwing typed `TRPCError` codes
 - Implementing cursor-paginated queries and validated mutations with explicit `.input()` and `.output()` schemas
 - Writing fast in-process integration tests using `createCallerFactory` without HTTP server startup overhead
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-trpc.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/trpc/scripts/check-trpc.mjs --json || node .claude/skills/trpc/scripts/check-trpc.mjs --json || node .cursor/skills/trpc/scripts/check-trpc.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/trpc/scripts/check-trpc.mjs`, `.claude/skills/trpc/scripts/check-trpc.mjs`, or `.cursor/skills/trpc/scripts/check-trpc.mjs`.)*
 
 ## Architecture & Implementation Rules
 
