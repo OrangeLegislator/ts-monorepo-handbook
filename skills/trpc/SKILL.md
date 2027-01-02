@@ -4,7 +4,7 @@ description: "Production tRPC v11 API engineering with end-to-end TypeScript inf
 license: MIT
 metadata:
   category: "Full-Stack TypeScript Web"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # tRPC

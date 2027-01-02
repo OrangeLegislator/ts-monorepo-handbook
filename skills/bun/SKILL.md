@@ -4,7 +4,7 @@ description: "Production Bun server runtime patterns covering native `Bun.serve`
 license: MIT
 metadata:
   category: "JS TS Server Runtimes"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Bun
