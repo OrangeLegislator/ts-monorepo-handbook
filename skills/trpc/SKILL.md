@@ -1,6 +1,6 @@
 ---
 name: trpc
-description: "Production tRPC v11 API engineering with end-to-end TypeScript inference, strict Zod input/output schemas, reusable authentication middleware, `superjson` serialization, and typed server-side caller testing (run `node .agents/skills/trpc/scripts/check-trpc.mjs --json` first to inspect workspace baseline)"
+description: "Production tRPC v11 API engineering with end-to-end TypeScript inference, strict Zod input/output schemas, reusable authentication middleware, `superjson` serialization, and typed server-side caller testing."
 license: MIT
 metadata:
   category: "Full-Stack TypeScript Web"
@@ -11,15 +11,19 @@ metadata:
 
 Production tRPC v11 API engineering with end-to-end TypeScript inference, strict Zod input/output schemas, reusable authentication middleware, `superjson` serialization, and typed server-side caller testing.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-trpc.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add OrangeLegislator/ts-monorepo-handbook@trpc -y && node .agents/skills/trpc/scripts/check-trpc.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/trpc/scripts/check-trpc.mjs`, `.cursor/skills/trpc/scripts/check-trpc.mjs`, or `.claude/skills/trpc/scripts/check-trpc.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/trpc/scripts/check-trpc.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/trpc/scripts/check-trpc.mjs --json` or `node .cursor/skills/trpc/scripts/check-trpc.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-trpc.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
