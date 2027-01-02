@@ -115,27 +115,27 @@ export async function POST(request: Request): Promise<Response> {
 
 ## Vercel Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Vercel modules, use the bundled read-only workspace inspector to inspect `vercel.json`, `package.json`, `tsconfig.json`, target `*.ts, *.js, *.mjs` files, and Vercel architectural gates (`pinnedRuntimeAndMaxDuration`, `webCryptoHmacWebhookVerification`, `waitUntilBackgroundAuditAndNoStoreHeaders`, `noPublicCachingOnWebhookRoutesHygiene`) before modifying files:
+When implementing, refactoring, or auditing Vercel modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `vercel.json`, `package.json`, `tsconfig.json`, target `*.ts, *.js, *.mjs` files, and Vercel architectural gates (`pinnedRuntimeAndMaxDuration`, `webCryptoHmacWebhookVerification`, `waitUntilBackgroundAuditAndNoStoreHeaders`, `noPublicCachingOnWebhookRoutesHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/vercel/scripts/check-vercel.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/vercel` or `.claude/skills/vercel`, run the corresponding `scripts/check-vercel.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/vercel`, `.claude/skills/vercel`, `.windsurf/skills/vercel`, or `skills/vercel`, replace `.agents/skills/vercel` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`vercelFunctionsConfigReady`, `targetFilesFound`, `pinnedRuntimeAndMaxDuration`, `webCryptoHmacWebhookVerification`, `waitUntilBackgroundAuditAndNoStoreHeaders`, `noPublicCachingOnWebhookRoutesHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`vercelFunctionsConfigReady`, `targetFilesFound`, `pinnedRuntimeAndMaxDuration`, `webCryptoHmacWebhookVerification`, `waitUntilBackgroundAuditAndNoStoreHeaders`, `noPublicCachingOnWebhookRoutesHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `vercelFunctionsConfigReady`, `targetFilesFound`, `pinnedRuntimeAndMaxDuration`, `webCryptoHmacWebhookVerification`, `waitUntilBackgroundAuditAndNoStoreHeaders`, or `noPublicCachingOnWebhookRoutesHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Vercel manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Review `vercel.json`, function `maxDuration`/region settings, edge cache headers, and Preview vs Production environment bindings before deploying. Run `node .agents/skills/vercel/scripts/check-vercel.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/vercel/scripts/check-vercel.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Review `vercel.json`, function `maxDuration`/region settings, edge cache headers, and Preview vs Production environment bindings before deploying.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/vercel/scripts/check-vercel.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/vercel/scripts/check-vercel.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 

@@ -119,27 +119,27 @@ export type WorkspaceRouter = typeof workspaceRouter;
 
 ## tRPC Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing tRPC modules, use the bundled read-only workspace inspector to inspect `package.json`, `tsconfig.json`, target `*.ts` files, and tRPC architectural gates (`inputAndOutputZodSchemas`, `requireSessionMiddlewareAndFormattedZodErrors`, `createCallerFactoryAndExportedType`, `noPassthroughOutputSchemaLeakHygiene`) before modifying files:
+When implementing, refactoring, or auditing tRPC modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `package.json`, `tsconfig.json`, target `*.ts` files, and tRPC architectural gates (`inputAndOutputZodSchemas`, `requireSessionMiddlewareAndFormattedZodErrors`, `createCallerFactoryAndExportedType`, `noPassthroughOutputSchemaLeakHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/trpc/scripts/check-trpc.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/trpc` or `.claude/skills/trpc`, run the corresponding `scripts/check-trpc.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/trpc`, `.claude/skills/trpc`, `.windsurf/skills/trpc`, or `skills/trpc`, replace `.agents/skills/trpc` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`trpcServerPackagesReady`, `targetFilesFound`, `inputAndOutputZodSchemas`, `requireSessionMiddlewareAndFormattedZodErrors`, `createCallerFactoryAndExportedType`, `noPassthroughOutputSchemaLeakHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`trpcServerPackagesReady`, `targetFilesFound`, `inputAndOutputZodSchemas`, `requireSessionMiddlewareAndFormattedZodErrors`, `createCallerFactoryAndExportedType`, `noPassthroughOutputSchemaLeakHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `trpcServerPackagesReady`, `targetFilesFound`, `inputAndOutputZodSchemas`, `requireSessionMiddlewareAndFormattedZodErrors`, `createCallerFactoryAndExportedType`, or `noPassthroughOutputSchemaLeakHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved tRPC manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect tRPC context typing, auth middleware narrowing, Zod input/output schemas, and `AppRouter` type-only exports before adding procedures. Run `node .agents/skills/trpc/scripts/check-trpc.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/trpc/scripts/check-trpc.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect tRPC context typing, auth middleware narrowing, Zod input/output schemas, and `AppRouter` type-only exports before adding procedures.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/trpc/scripts/check-trpc.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/trpc/scripts/check-trpc.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 

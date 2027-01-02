@@ -149,27 +149,27 @@ export function createBunTaskServer(dbPath: string, port = 3000) {
 
 ## Bun Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Bun modules, use the bundled read-only workspace inspector to inspect `bunfig.toml`, `bun.lock`, `package.json`, target `*.ts, *.js, *.mjs` files, and Bun architectural gates (`bunSqliteWalAndPragmas`, `parameterizedSqliteQueries`, `bunServeLimitsAndGracefulStop`, `noForceKillBunStopTrueHygiene`) before modifying files:
+When implementing, refactoring, or auditing Bun modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `bunfig.toml`, `bun.lock`, `package.json`, target `*.ts, *.js, *.mjs` files, and Bun architectural gates (`bunSqliteWalAndPragmas`, `parameterizedSqliteQueries`, `bunServeLimitsAndGracefulStop`, `noForceKillBunStopTrueHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/bun/scripts/check-bun.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/bun` or `.claude/skills/bun`, run the corresponding `scripts/check-bun.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/bun`, `.claude/skills/bun`, `.windsurf/skills/bun`, or `skills/bun`, replace `.agents/skills/bun` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`bunRuntimeConfigReady`, `targetFilesFound`, `bunSqliteWalAndPragmas`, `parameterizedSqliteQueries`, `bunServeLimitsAndGracefulStop`, `noForceKillBunStopTrueHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`bunRuntimeConfigReady`, `targetFilesFound`, `bunSqliteWalAndPragmas`, `parameterizedSqliteQueries`, `bunServeLimitsAndGracefulStop`, `noForceKillBunStopTrueHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `bunRuntimeConfigReady`, `targetFilesFound`, `bunSqliteWalAndPragmas`, `parameterizedSqliteQueries`, `bunServeLimitsAndGracefulStop`, or `noForceKillBunStopTrueHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Bun manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect `bunfig.toml`, `bun.lock`, `Bun.serve` request bounds, and `bun:sqlite` PRAGMA/transaction boundaries before editing. Run `node .agents/skills/bun/scripts/check-bun.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/bun/scripts/check-bun.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect `bunfig.toml`, `bun.lock`, `Bun.serve` request bounds, and `bun:sqlite` PRAGMA/transaction boundaries before editing.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/bun/scripts/check-bun.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/bun/scripts/check-bun.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 
