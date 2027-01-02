@@ -1,6 +1,6 @@
 ---
 name: bun
-description: "Production Bun server runtime patterns covering native `Bun.serve` request bounds, WAL-mode `bun:sqlite` prepared statements, `bunfig.toml` pinning, and graceful signal teardown."
+description: "Production Bun server runtime patterns covering native `Bun.serve` request bounds, WAL-mode `bun:sqlite` prepared statements, `bunfig.toml` pinning, and graceful signal teardown. Includes bundled read-only workspace baseline inspector (`node .agents/skills/bun/scripts/check-bun.mjs --json`)."
 license: MIT
 metadata:
   category: "JS TS Server Runtimes"
@@ -11,7 +11,7 @@ metadata:
 
 Production Bun server runtime patterns covering native `Bun.serve` request bounds, WAL-mode `bun:sqlite` prepared statements, `bunfig.toml` pinning, and graceful signal teardown.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add OrangeLegislator/ts-monorepo-handbook@bun -y && node .agents/skills/bun/scripts/check-bun.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/bun/scripts/check-bun.mjs`, `.cursor/skills/bun/scripts/check-bun.mjs`, or `.claude/skills/bun/scripts/check-bun.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/bun/scripts/check-bun.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/bun/scripts/check-bun.mjs --json` (or `node .cursor/skills/bun/scripts/check-bun.mjs --json` / `node .claude/skills/bun/scripts/check-bun.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/bun/scripts/check-bun.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 

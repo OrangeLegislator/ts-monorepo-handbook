@@ -1,6 +1,6 @@
 ---
 name: trpc
-description: "Production tRPC v11 API engineering with end-to-end TypeScript inference, strict Zod input/output schemas, reusable authentication middleware, `superjson` serialization, and typed server-side caller testing."
+description: "Production tRPC v11 API engineering with end-to-end TypeScript inference, strict Zod input/output schemas, reusable authentication middleware, `superjson` serialization, and typed server-side caller testing. Includes bundled read-only workspace baseline inspector (`node .agents/skills/trpc/scripts/check-trpc.mjs --json`)."
 license: MIT
 metadata:
   category: "Full-Stack TypeScript Web"
@@ -11,7 +11,7 @@ metadata:
 
 Production tRPC v11 API engineering with end-to-end TypeScript inference, strict Zod input/output schemas, reusable authentication middleware, `superjson` serialization, and typed server-side caller testing.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add OrangeLegislator/ts-monorepo-handbook@trpc -y && node .agents/skills/trpc/scripts/check-trpc.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/trpc/scripts/check-trpc.mjs`, `.cursor/skills/trpc/scripts/check-trpc.mjs`, or `.claude/skills/trpc/scripts/check-trpc.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/trpc/scripts/check-trpc.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/trpc/scripts/check-trpc.mjs --json` (or `node .cursor/skills/trpc/scripts/check-trpc.mjs --json` / `node .claude/skills/trpc/scripts/check-trpc.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/trpc/scripts/check-trpc.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 
