@@ -56,11 +56,11 @@ export const maxDuration = 30;
 
 const encoder = new TextEncoder();
 
-async function verifySignature(rawBody: string, headerHex: string, secrets: string): Promise<boolean> {
+async function verifySignature(rawBody: string, headerHex: string, secret: string): Promise<boolean> {
   if (!/^[0-9a-f]{64}$/i.test(headerHex)) return false;
   const key = await crypto.subtle.importKey(
     "raw",
-    encoder.encode(secrets),
+    encoder.encode(secret),
     { name: "HMAC", hash: "SHA-256" },
     false,
     ["verify"],
@@ -70,7 +70,7 @@ async function verifySignature(rawBody: string, headerHex: string, secrets: stri
 }
 
 async function emitOrderAudit(orderId: string, requestId: string): Promise<void> {
-  const endpoint = runtimeEnv.AUDIT_INGEST_URL;
+  const endpoint = process.env.AUDIT_INGEST_URL;
   if (!endpoint) return;
   await fetch(endpoint, {
     method: "POST",
@@ -82,14 +82,14 @@ async function emitOrderAudit(orderId: string, requestId: string): Promise<void>
 
 export async function POST(request: Request): Promise<Response> {
   const requestId = request.headers.get("x-vercel-id") ?? crypto.randomUUID();
-  const secrets = runtimeEnv.ORDER_WEBHOOK_SECRET;
-  if (!secrets) {
-    return Response.json({ error: "webhook secrets unconfigured" }, { status: 500 });
+  const secret = process.env.ORDER_WEBHOOK_SECRET;
+  if (!secret) {
+    return Response.json({ error: "webhook secret unconfigured" }, { status: 500 });
   }
 
   const rawBody = await request.text();
   const signature = request.headers.get("x-order-signature") ?? "";
-  if (!(await verifySignature(rawBody, signature, secrets))) {
+  if (!(await verifySignature(rawBody, signature, secret))) {
     return Response.json({ error: "invalid signature", requestId }, { status: 401 });
   }
 
