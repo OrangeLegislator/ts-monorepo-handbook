@@ -1,6 +1,6 @@
 ---
 name: bun
-description: "Production Bun server runtime patterns covering native `Bun.serve` request bounds, WAL-mode `bun:sqlite` prepared statements, `bunfig.toml` pinning, and graceful signal teardown."
+description: "Production Bun server runtime patterns covering native `Bun.serve` request bounds, WAL-mode `bun:sqlite` prepared statements, `bunfig.toml` pinning, and graceful signal teardown (run `node .agents/skills/bun/scripts/check-bun.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "JS TS Server Runtimes"

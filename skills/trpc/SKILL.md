@@ -1,6 +1,6 @@
 ---
 name: trpc
-description: "Production tRPC v11 API engineering with end-to-end TypeScript inference, strict Zod input/output schemas, reusable authentication middleware, `superjson` serialization, and typed server-side caller testing."
+description: "Production tRPC v11 API engineering with end-to-end TypeScript inference, strict Zod input/output schemas, reusable authentication middleware, `superjson` serialization, and typed server-side caller testing (run `node .agents/skills/trpc/scripts/check-trpc.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Full-Stack TypeScript Web"
